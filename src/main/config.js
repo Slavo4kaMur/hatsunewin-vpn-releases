@@ -17,12 +17,12 @@ module.exports = {
     release:
       process.env.HW_UPDATE_URL ||
       'https://github.com/Slavo4kaMur/hatsunewin-vpn-releases/releases/latest/download',
-    // Dev channel: defaults to same feed base and uses the "dev" update channel (dev.yml).
+    // Dev channel reads dev.yml from the rolling "dev" prerelease, so the
+    // stable "latest" release (and its latest.yml) stays untouched.
     // Override with HW_UPDATE_URL_DEV when dev builds are published elsewhere.
     dev:
       process.env.HW_UPDATE_URL_DEV ||
-      process.env.HW_UPDATE_URL ||
-      'https://github.com/Slavo4kaMur/hatsunewin-vpn-releases/releases/latest/download',
+      'https://github.com/Slavo4kaMur/hatsunewin-vpn-releases/releases/download/dev',
   },
   // Legacy default (release)
   UPDATE_FEED:

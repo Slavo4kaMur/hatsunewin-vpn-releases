@@ -39,7 +39,7 @@
     "publish": [
       {
         "provider": "generic",
-        "url": "https://github.com/Slavo4kaMur/hatsunewin-vpn-releases/releases/latest/download",
+        "url": "https://github.com/Slavo4kaMur/hatsunewin-vpn-releases/releases/download/dev",
         "channel": "dev"
       }
     ],

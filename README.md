@@ -73,9 +73,11 @@ npm run dist        # то же самое, что npm run dist:dev на это�
 
 Готовый файл: `dist/HatsuneWinVPN-Setup-dev-0.1.28-dev.1.exe` (NSIS, установка для текущего пользователя).
 
-Чтобы обновление работало, вместе с установщиком публикуй `dev.yml` в тот же GitHub release
-репозитория `hatsunewin-vpn-releases`. Приложение читает `dev.yml` для ветки Dev и `latest.yml`
-для Release; выбор ветки находится в настройках. После сборки установщик также можно загрузить
+Чтобы обновление работало, загружай `dev.yml` и установщик в prerelease с тегом `dev`
+репозитория `hatsunewin-vpn-releases` — приложение берёт их по адресу
+`https://github.com/Slavo4kaMur/hatsunewin-vpn-releases/releases/download/dev`.
+Для ветки Release используется `latest.yml` из обычного latest-релиза; выбор ветки — в настройках.
+После сборки установщик также можно загрузить
 на сервер:
 
 ```
