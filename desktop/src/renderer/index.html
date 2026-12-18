@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'; connect-src 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HatsuneWin VPN</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="titlebar">
+      <div class="brand">
+        <span class="brand-mark heart" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21s-7.5-4.6-9.6-9.1C1 8.6 2.9 5 6.4 5c2 0 3.4 1.1 4.1 2.3C11.2 6.1 12.6 5 14.6 5c3.5 0 5.4 3.6 4 6.9C16.5 16.4 12 21 12 21z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">HatsuneWin <em>VPN</em></span>
+      </div>
+      <div class="titlebar-status" id="title-status">
+        <span class="dot"></span><span id="title-status-text">Отключено</span>
+      </div>
+      <div class="window-controls">
+        <button type="button" data-window="minimize" title="Свернуть" aria-label="Свернуть">
+          <svg viewBox="0 0 12 12"><path d="M3 6h6" /></svg>
+        </button>
+        <button type="button" data-window="close" class="close" title="Закрыть в трей" aria-label="Закрыть">
+          <svg viewBox="0 0 12 12"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <main id="login-view" class="login-view hidden">
+      <div class="login-glow"></div>
+      <section class="login-card">
+        <div class="login-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 18V6h3v4.6h6V6h3v12h-3v-4.6H7V18z" fill="currentColor" />
+          </svg>
+        </div>
+        <p class="eyebrow">Безопасное подключение</p>
+        <h1>Вход в аккаунт</h1>
+        <p class="login-sub">Используйте логин и пароль от сайта HatsuneWin VPN.</p>
+        <form id="login-form" autocomplete="on">
+          <label class="field">
+            <span>Логин</span>
+            <input id="login-name" name="username" type="text" placeholder="Ваш логин" autocomplete="username" required />
+          </label>
+          <label class="field">
+            <span>Пароль</span>
+            <input id="login-password" name="password" type="password" placeholder="Пароль" autocomplete="current-password" required />
+          </label>
+          <div class="login-error hidden" id="login-error"></div>
+          <button class="primary wide" id="login-btn" type="submit">Войти</button>
+        </form>
+        <button class="link-btn" id="login-site" type="button">Открыть сайт</button>
+        <div class="login-foot">HatsuneWin VPN · 2026</div>
+      </section>
+    </main>
+
+    <div id="app-view" class="app hidden">
+      <aside class="sidebar">
+        <nav class="nav">
+          <button class="nav-item active" data-page="connect">
+            <svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.4-3 8.2-7 9-4-0.8-7-4.6-7-9V7z" /></svg>
+            Подключение
+          </button>
+          <button class="nav-item" data-page="apps">
+            <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" /></svg>
+            Приложения
+          </button>
+          <button class="nav-item" data-page="sites">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.4 2.3 3.7 5.3 3.7 8.5S14.4 18.2 12 20.5c-2.4-2.3-3.7-5.3-3.7-8.5S9.6 5.8 12 3.5z" /></svg>
+            Сайты и IP
+          </button>
+          <button class="nav-item" data-page="diag">
+            <svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21" /></svg>
+            Диагностика
+          </button>
+          <button class="nav-item" data-page="logs">
+            <svg viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20.5H6z" /><path d="M9.5 12h5M9.5 15.5h5M9.5 8.5h2" /></svg>
+            Журнал
+          </button>
+          <button class="nav-item" data-page="settings">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 2.8l1.3 2.4 2.7.5.6 2.7 2 1.9-1.3 2.4 1.3 2.4-2 1.9-.6 2.7-2.7.5L12 21.2l-1.3-2.4-2.7-.5-.6-2.7-2-1.9 1.3-2.4-1.3-2.4 2-1.9.6-2.7 2.7-.5z" /></svg>
+            Настройки
+          </button>
+        </nav>
+        <div class="sidebar-foot">
+          <div class="user-card">
+            <div class="avatar" id="user-avatar">H</div>
+            <div class="user-meta">
+              <b id="user-name">—</b>
+              <span id="user-days">—</span>
+            </div>
+          </div>
+          <button class="logout-btn" id="logout-btn" type="button">Выйти из аккаунта</button>
+        </div>
+      </aside>
+
+      <section class="content">
+        <div class="page active" data-page="connect">
+          <header class="page-head">
+            <div>
+              <p class="eyebrow">Рабочая область</p>
+              <h1>Подключение</h1>
+              <p>Выберите режим и подключитесь. Конфигурация обновляется автоматически.</p>
+            </div>
+          </header>
+
+          <div class="card donate-card">
+            <div>
+              <div class="card-label">Поддержка проекта</div>
+              <p>Если сервис помогает в работе, вы можете поддержать развитие и оплату серверов.</p>
+            </div>
+            <div class="donate-actions">
+              <button class="gold" id="donate-banner-btn" type="button">Поддержать проект</button>
+              <button class="icon-btn" id="donate-close" type="button" aria-label="Скрыть">×</button>
+            </div>
+          </div>
+
+          <div class="banner warning hidden" id="update-banner">
+            <span id="update-text">Доступна новая версия приложения.</span>
+            <button class="ghost small" id="update-btn" type="button">Установить</button>
+          </div>
+          <div class="banner danger hidden" id="error-banner">
+            <span id="error-text"></span>
+            <button class="icon-btn" id="error-close" type="button" aria-label="Скрыть">×</button>
+          </div>
+
+          <div class="connect-grid">
+            <div class="card status-card">
+              <div class="status-ring" id="status-ring">
+                <div class="ring-inner">
+                  <span class="status-label" id="status-label">Отключено</span>
+                  <small id="status-sub">Готово к подключению</small>
+                </div>
+              </div>
+
+              <div class="mode-toggle" id="mode-toggle">
+                <button type="button" data-mode="proxy">
+                  <b>Proxy</b>
+                  <span>Системный прокси</span>
+                </button>
+                <button type="button" data-mode="tun">
+                  <b>TUN</b>
+                  <span>Весь трафик</span>
+                </button>
+                <button type="button" data-mode="tun-whitelist">
+                  <b>TUN</b>
+                  <span>Только выбранные</span>
+                </button>
+              </div>
+
+              <button class="primary wide big" id="connect-btn" type="button">Подключить</button>
+              <p class="mode-hint" id="mode-hint">
+                Proxy работает без прав администратора, но не все программы используют системный прокси.
+              </p>
+            </div>
+
+            <div class="side-stack">
+              <div class="card">
+                <div class="card-label">Сервер</div>
+                <select class="select" id="node-select" aria-label="Сервер"></select>
+                <div class="server-meta" id="server-meta">Подключитесь, чтобы увидеть задержку.</div>
+                <div class="row-actions">
+                  <button class="ghost small" id="refresh-btn" type="button">Обновить конфигурацию</button>
+                </div>
+              </div>
+
+              <div class="card traffic-card">
+                <div class="traffic-row"><span class="traffic-icon down" aria-hidden="true">↓</span><b id="traffic-down">0 Б</b><small id="speed-down">Получено</small></div>
+                <div class="traffic-row"><span class="traffic-icon up" aria-hidden="true">↑</span><b id="traffic-up">0 Б</b><small id="speed-up">Отправлено</small></div>
+                <div class="traffic-row"><span class="traffic-icon conn" aria-hidden="true">•</span><b id="traffic-conn">0</b><small>Активные соединения</small></div>
+              </div>
+
+              <div class="card meta-card">
+                <div><span>Конфигурация</span><code id="config-version">—</code></div>
+                <div><span>Ядро</span><code id="core-version">—</code></div>
+                <div><span>Порт</span><code id="proxy-port">7898</code></div>
+                <div><span>Права</span><code id="elevated-state">Обычный</code></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page" data-page="apps">
+          <header class="page-head">
+            <div>
+              <p class="eyebrow">Маршрутизация</p>
+              <h1>Приложения</h1>
+              <p>Выберите, какой трафик программ направлять через VPN, а какой — напрямую.</p>
+            </div>
+          </header>
+
+          <div class="route-modes" id="route-modes">
+            <button class="route-mode" type="button" data-route="exclude">
+              <b>Всё через VPN</b>
+              <span>Кроме выбранных приложений и сайтов</span>
+            </button>
+            <button class="route-mode" type="button" data-route="include">
+              <b>Только выбранные</b>
+              <span>Остальные программы работают напрямую</span>
+            </button>
+          </div>
+
+          <div class="card">
+            <div class="list-head">
+              <h3>Список приложений</h3>
+              <button class="ghost small" id="pick-processes" type="button">Выбрать из запущенных</button>
+            </div>
+            <form class="add-row" id="app-form">
+              <input id="app-input" type="text" placeholder="Например: Discord.exe" autocomplete="off" />
+              <button class="primary" type="submit">Добавить</button>
+            </form>
+            <ul class="item-list" id="apps-list"></ul>
+            <div class="empty" id="apps-empty">Список пуст. Добавьте приложение вручную или выберите из запущенных процессов.</div>
+          </div>
+
+          <p class="note">
+            В режиме TUN правила по приложениям применяются ко всему трафику. В режиме Proxy — только к программам, которые используют системный прокси.
+          </p>
+        </div>
+
+        <div class="page" data-page="sites">
+          <header class="page-head">
+            <div>
+              <p class="eyebrow">Маршрутизация</p>
+              <h1>Сайты и IP</h1>
+              <p>Добавьте домены, IP-адреса и подсети, для которых нужно отдельное правило.</p>
+            </div>
+          </header>
+
+          <div class="card">
+            <div class="list-head">
+              <h3>Список адресов</h3>
+              <span class="badge" id="route-badge">Всё через VPN, кроме выбранных</span>
+            </div>
+            <form class="add-row" id="site-form">
+              <input id="site-input" type="text" placeholder="example.com, https://site.ru или 1.2.3.0/24" autocomplete="off" />
+              <button class="primary" type="submit">Добавить</button>
+            </form>
+            <ul class="item-list" id="sites-list"></ul>
+            <div class="empty" id="sites-empty">Список пуст. Добавьте домен, IP-адрес или подсеть.</div>
+          </div>
+
+          <label class="check-row" id="direct-ru-row">
+            <input type="checkbox" id="direct-ru" />
+            <span>
+              <b>Российские сайты — напрямую</b>
+              <small>Правило GEOIP,RU не направляет российские адреса в VPN (в режиме «Всё через VPN»).</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="page" data-page="diag">
+          <header class="page-head">
+            <div>
+              <p class="eyebrow">Состояние</p>
+              <h1>Диагностика</h1>
+              <p>Проверка доступности серверов и сервисов через текущее подключение.</p>
+            </div>
+          </header>
+
+          <div class="card health-card">
+            <div class="list-head">
+              <h3>Доступность серверов</h3>
+              <button class="ghost small" id="health-btn" type="button">Проверить</button>
+            </div>
+            <ul class="health-list" id="health-list"></ul>
+            <div class="empty" id="health-empty">Нажмите «Проверить», чтобы получить статус серверов.</div>
+            <p class="note" id="health-meta"></p>
+          </div>
+
+          <div class="diag-grid">
+            <div class="card">
+              <div class="list-head">
+                <h3>Серверы подписки</h3>
+                <button class="ghost small" id="diag-servers-btn" type="button">Проверить</button>
+              </div>
+              <ul class="delay-list" id="delay-servers"></ul>
+              <div class="empty" id="delay-servers-empty">Подключитесь, затем нажмите «Проверить».</div>
+            </div>
+
+            <div class="card">
+              <div class="list-head">
+                <h3>Сервисы</h3>
+                <button class="ghost small" id="diag-services-btn" type="button">Проверить</button>
+              </div>
+              <ul class="delay-list" id="delay-services"></ul>
+              <div class="empty" id="delay-services-empty">Проверка задержки до YouTube, Telegram, Discord и других сервисов.</div>
+            </div>
+          </div>
+          <p class="note">Значение «—» означает, что сервис не ответил за отведённое время.</p>
+        </div>
+
+        <div class="page" data-page="logs">
+          <header class="page-head">
+            <div>
+              <p class="eyebrow">Служебная информация</p>
+              <h1>Журнал</h1>
+              <p>Живой журнал ядра mihomo и приложения.</p>
+            </div>
+          </header>
+
+          <div class="card logs-card">
+            <div class="logs-toolbar">
+              <select class="select logs-level" id="logs-level" aria-label="Уровень журнала">
+                <option value="debug">Debug</option>
+                <option value="info" selected>Info</option>
+                <option value="warning">Warning</option>
+                <option value="error">Error</option>
+              </select>
+              <label class="check-inline"><input type="checkbox" id="logs-pause" /> Пауза</label>
+              <label class="check-inline"><input type="checkbox" id="logs-scroll" checked /> Автопрокрутка</label>
+              <span class="logs-count" id="logs-count">0 строк</span>
+              <button class="ghost small" id="logs-clear" type="button">Очистить</button>
+              <button class="ghost small" id="logs-copy" type="button">Копировать</button>
+            </div>
+            <div class="logs-view" id="logs-view"></div>
+            <div class="empty" id="logs-empty">Подключитесь, чтобы увидеть записи журнала.</div>
+          </div>
+        </div>
+
+        <div class="page" data-page="settings">
+          <header class="page-head">
+            <div>
+              <p class="eyebrow">Параметры</p>
+              <h1>Настройки</h1>
+              <p>Управление поведением приложения и служебные действия.</p>
+            </div>
+          </header>
+
+          <div class="card settings-list">
+            <label class="check-row">
+              <input type="checkbox" id="auto-connect" />
+              <span>
+                <b>Автоподключение при запуске</b>
+                <small>Подключаться в последнем режиме после входа в приложение.</small>
+              </span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="auto-start" />
+              <span>
+                <b>Запускать вместе с Windows</b>
+                <small>Приложение будет готово к работе сразу после входа в систему.</small>
+              </span>
+            </label>
+          </div>
+
+          <div class="card settings-list">
+            <div class="setting-row setting-row-select">
+              <span class="setting-label">
+                <b>Ветка обновлений</b>
+                <small id="update-channel-hint">Release — стабильные версии для повседневного использования.</small>
+              </span>
+              <select class="select select-compact" id="update-channel" aria-label="Ветка обновлений">
+                <option value="release">Release</option>
+                <option value="dev">Dev</option>
+              </select>
+            </div>
+            <button class="row-link" id="settings-app-update" type="button">
+              <span><b>Проверить обновление приложения</b><small id="app-update-state">Проверка версии ещё не выполнялась</small></span>
+              <span class="chev">›</span>
+            </button>
+            <button class="row-link" id="settings-update" type="button">
+              <span><b>Обновить конфигурацию</b><small>Загрузить актуальную конфигурацию и серверы</small></span>
+              <span class="chev">›</span>
+            </button>
+            <button class="row-link" id="settings-folder" type="button">
+              <span><b>Папка с данными</b><small>Конфигурация, ядро и журналы</small></span>
+              <span class="chev">›</span>
+            </button>
+            <button class="row-link" id="settings-site" type="button">
+              <span><b>Открыть сайт</b><small>Управление аккаунтом и продлением подписки</small></span>
+              <span class="chev">›</span>
+            </button>
+            <button class="row-link" id="settings-donate" type="button">
+              <span><b>Поддержать проект</b><small>Помочь с оплатой серверов</small></span>
+              <span class="chev">›</span>
+            </button>
+            <button class="row-link" id="settings-log" type="button">
+              <span><b>Показать журнал приложения</b><small>Последние записи для диагностики</small></span>
+              <span class="chev">›</span>
+            </button>
+          </div>
+
+          <pre class="log hidden" id="core-log"></pre>
+
+          <div class="about">
+            <span id="about-version">HatsuneWin VPN</span>
+            <span>Ядро mihomo · Windows</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal hidden" id="processes-modal">
+      <div class="modal-card">
+        <header class="modal-head">
+          <h2>Запущенные приложения</h2>
+          <button class="icon-btn" id="processes-close" type="button" aria-label="Закрыть">×</button>
+        </header>
+        <div class="modal-body">
+          <input class="search" id="process-search" type="text" placeholder="Поиск по имени или пути" autocomplete="off" />
+          <div class="process-toolbar">
+            <span id="process-count">Загрузка…</span>
+            <button class="ghost small" id="processes-refresh" type="button">Обновить</button>
+          </div>
+          <ul class="process-list" id="process-list"></ul>
+        </div>
+        <footer class="modal-foot">
+          <button class="ghost" id="processes-cancel" type="button">Отмена</button>
+          <button class="primary" id="processes-save" type="button">Добавить выбранные</button>
+        </footer>
+      </div>
+    </div>
+
+    <div class="toasts" id="toasts"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "name": "hatsunewin-vpn",
+  "productName": "HatsuneWin VPN",
+  "version": "0.1.27",
+  "description": "Клиент HatsuneWin VPN: автообновление конфига, Proxy/TUN, сплит-туннель",
+  "author": "HatsuneWin",
+  "license": "MIT",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "selftest": "electron . --selftest",
+    "dist": "electron-builder --win nsis",
+    "dist:dir": "electron-builder --win dir"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "online.hatsunewin.vpn",
+    "productName": "HatsuneWin VPN",
+    "copyright": "HatsuneWin VPN",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "assets/**"
+    ],
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://github.com/Slavo4kaMur/hatsunewin-vpn-releases/releases/latest/download"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "HatsuneWinVPN-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "HatsuneWin VPN"
+    }
+  }
+}
