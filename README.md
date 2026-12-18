@@ -61,14 +61,22 @@ $env:HW_LOGIN='HatsuneWin'; $env:HW_PASSWORD='...'; npm run selftest
 
 ## Сборка установщика
 
+Ветка `dev` собирает **dev-канал обновлений**: версия `0.1.28-dev.1`, файл метаданных `dev.yml`
+и установщик `HatsuneWinVPN-Setup-dev-<version>.exe`. Ветка `release` собирает стабильный
+канал (`latest.yml`, `HatsuneWinVPN-Setup-<version>.exe`) — перед сборкой release нужно убрать
+`channel: "dev"` из `build.publish` и вернуть обычную версию.
+
 ```powershell
 cd desktop
-npm run dist
+npm run dist        # то же самое, что npm run dist:dev на этой ветке
 ```
 
-Готовый файл: `dist/HatsuneWinVPN-Setup-0.1.0.exe` (NSIS, установка для текущего пользователя).
+Готовый файл: `dist/HatsuneWinVPN-Setup-dev-0.1.28-dev.1.exe` (NSIS, установка для текущего пользователя).
 
-После сборки загрузи установщик на сервер:
+Чтобы обновление работало, вместе с установщиком публикуй `dev.yml` в тот же GitHub release
+репозитория `hatsunewin-vpn-releases`. Приложение читает `dev.yml` для ветки Dev и `latest.yml`
+для Release; выбор ветки находится в настройках. После сборки установщик также можно загрузить
+на сервер:
 
 ```
 /opt/hatsunewin-vpn/web/app/static/downloads/HatsuneWinVPN-Setup.exe

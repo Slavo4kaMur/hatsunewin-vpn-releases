@@ -614,7 +614,7 @@ function setupIpc() {
   handle('app:open-folder', () => shell.openPath(core ? core.workDir : userDataDir()));
   handle('app:open-download', () => shell.openExternal(CONFIG.SITE_URL));
 
-    handle('updater:check', () => (updater ? updater.check() : { status: 'disabled' }));
+  handle('updater:check', () => (updater ? updater.check() : { status: 'disabled' }));
   handle('updater:channel', async (channel) => {
     const next = channel === 'dev' ? 'dev' : 'release';
     store.set('updateChannel', next);
@@ -773,7 +773,7 @@ async function bootstrap() {
   try {
     if (await service.isRunning()) await service.request('cleanup', 20000);
   } catch (err) {
-      // Только если он действительно был активен
+    // Только если он действительно был активен
   }
 
   const lastMode = store.get('lastMode');
@@ -796,7 +796,7 @@ async function bootstrap() {
   createWindow();
   createTray();
   broadcast();
-  updater = new Updater(onUpdaterChange);
+  updater = new Updater(onUpdaterChange, store.get('updateChannel') || 'release');
   powerMonitor.on('resume', () => {
     setTimeout(() => reconnectAfterSleep().catch(() => null), 5000);
   });

@@ -1,7 +1,7 @@
 'use strict';
 
 const { app } = require('electron');
-const { UPDATE_FEED } = require('./config');
+const { UPDATE_FEED, UPDATE_FEEDS } = require('./config');
 
 const MAX_RETRIES = 4;
 const RETRY_DELAY_MS = 15000;
@@ -12,7 +12,7 @@ const RETRY_DELAY_MS = 15000;
  * onChange получает: { status: 'checking'|'available'|'none'|'progress'|'ready'|'error'|'disabled', latest, percent, error }
  */
 class Updater {
-  constructor(onChange) {
+  constructor(onChange, channel) {
     this.onChange = onChange || (() => {});
     this.enabled = app.isPackaged;
     this.autoUpdater = null;
@@ -31,9 +31,7 @@ class Updater {
     this.autoUpdater = autoUpdater;
     autoUpdater.autoDownload = true;
     autoUpdater.autoInstallOnAppQuit = false;
-    autoUpdater.allowDowngrade = false;
     autoUpdater.logger = null;
-    autoUpdater.setFeedURL({ provider: 'generic', url: UPDATE_FEED });
 
     autoUpdater.on('checking-for-update', () => this.emit({ status: 'checking' }));
     autoUpdater.on('update-available', (info) => {
@@ -65,6 +63,9 @@ class Updater {
       }
       this.emit({ status: 'error', error: friendly(err) });
     });
+
+    // Применяем сохранённую ветку до первой проверки обновлений.
+    this.setChannel(channel);
   }
 
   emit(payload) {

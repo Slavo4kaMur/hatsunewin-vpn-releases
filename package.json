@@ -1,7 +1,7 @@
 {
   "name": "hatsunewin-vpn",
   "productName": "HatsuneWin VPN",
-  "version": "0.1.27",
+  "version": "0.1.28-dev.1",
   "description": "Клиент HatsuneWin VPN: автообновление конфига, Proxy/TUN, сплит-туннель",
   "author": "HatsuneWin",
   "license": "MIT",
@@ -11,6 +11,7 @@
     "dev": "electron . --dev",
     "selftest": "electron . --selftest",
     "dist": "electron-builder --win nsis",
+    "dist:dev": "electron-builder --win nsis",
     "dist:dir": "electron-builder --win dir"
   },
   "dependencies": {
@@ -38,7 +39,8 @@
     "publish": [
       {
         "provider": "generic",
-        "url": "https://github.com/Slavo4kaMur/hatsunewin-vpn-releases/releases/latest/download"
+        "url": "https://github.com/Slavo4kaMur/hatsunewin-vpn-releases/releases/latest/download",
+        "channel": "dev"
       }
     ],
     "win": {
@@ -51,7 +53,7 @@
         }
       ],
       "icon": "assets/icon.ico",
-      "artifactName": "HatsuneWinVPN-Setup-${version}.${ext}"
+      "artifactName": "HatsuneWinVPN-Setup-dev-${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,
